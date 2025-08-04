@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hashim Raza Rizvi</title>
+
+  <!-- Font Awesome for icons -->
+  <script src="https://kit.fontawesome.com/a2e5ba62c1.js" crossorigin="anonymous"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      background: linear-gradient(to bottom right, #0f0f0f, #1c1c1c);
+      color: white;
+      padding: 2rem;
+    }
+    h1 {
+      font-size: 3rem;
+      color: #00ffd5;
+      animation: fadeIn 1s ease;
+    }
+    h2 {
+      color: #00ffd5;
+      margin-bottom: 1rem;
+    }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    .section {
+      margin-top: 3rem;
+    }
+    .project {
+      background-color: #191919;
+      border-left: 5px solid #00ffd5;
+      margin-bottom: 2rem;
+      padding: 1rem;
+      box-shadow: 0 0 20px rgba(0,255,213,0.05);
+      transition: 0.3s ease;
+      animation: slideIn 0.6s ease;
+    }
+    .project:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 15px rgba(0, 255, 213, 0.2);
+    }
+    .project h3 {
+      margin-bottom: 0.5rem;
+    }
+    .project img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .project button {
+      background-color: transparent;
+      color: #00ffd5;
+      border: 1px solid #00ffd5;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: 0.3s ease;
+    }
+    .project button:hover {
+      background-color: #00ffd5;
+      color: #000;
+    }
+    footer {
+      margin-top: 4rem;
+      font-size: 0.9rem;
+      color: #888;
+      text-align: center;
+    }
+
+    /* Slide Panel */
+    .slide-panel {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 300px;
+      height: 100%;
+      background-color: #111;
+      color: white;
+      padding: 20px;
+      box-shadow: -2px 0 10px rgba(0, 255, 204, 0.3);
+      transition: right 0.3s ease;
+      z-index: 1000;
+    }
+    .slide-panel.active {
+      right: 0;
+    }
+    .slide-panel h2 {
+      color: #00ffd5;
+      margin-bottom: 1rem;
+    }
+    .close-btn {
+      background: none;
+      color: #00ffd5;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      position: absolute;
+      top: 10px;
+      right: 15px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @media(max-width: 600px) {
+      h1 { font-size: 2rem; }
+      .project img { max-height: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1><i class="fas fa-user-astronaut"></i> Syed Hashim Raza Rizvi</h1>
+    <p>Creative Editor • Instagram Marketer • Fries Streak: <strong>458 Days 🍟🔥</strong></p>
+
+    <div class="section">
+      <h2>🚀 My Projects</h2>
+
+      <div class="project">
+        <img src="https://i.imgur.com/vRNG5NB.jpg" alt="YouTube Editing">
+        <h3><i class="fab fa-youtube"></i> YouTube Editing</h3>
+        <p>Worked with top YouTubers to create viral edits and thumbnails.</p>
+        <button onclick="openPanel('yt')">See more</button>
+      </div>
+
+      <div class="project">
+        <img src="https://i.imgur.com/vUV9Ead.jpg" alt="Instagram Marketing">
+        <h3><i class="fab fa-instagram"></i> Instagram Marketing</h3>
+        <p>Helping creators grow their audience with pro strategies.</p>
+        <button onclick="openPanel('insta')">See more</button>
+      </div>
+
+      <div class="project">
+        <img src="https://i.imgur.com/kBpC2H1.jpg" alt="@hash Shop">
+        <h3><i class="fas fa-shopping-cart"></i> @hash Shop</h3>
+        <p>Selling Nitro, OTT combos & more — Karachi’s digital plug.</p>
+        <button onclick="openPanel('shop')">See more</button>
+      </div>
+
+      <div class="project">
+        <img src="https://i.imgur.com/S79vWpq.jpg" alt="Stand-Up Comedy">
+        <h3><i class="fas fa-microphone-alt"></i> Stand-Up Comedy</h3>
+        <p>Writing relatable jokes & planning open mic nights soon.</p>
+        <button onclick="openPanel('comedy')">See more</button>
+      </div>
+    </div>
+
+    <footer>
+      Built with fries and fire 🔥 | &copy; 2025 Hashim
+    </footer>
+  </div>
+
+  <!-- Slide Panel -->
+  <div class="slide-panel" id="panel">
+    <button class="close-btn" onclick="closePanel()">✕</button>
+    <h2 id="panel-title"></h2>
+    <p id="panel-content"></p>
+  </div>
+
+  <script>
+    function openPanel(type) {
+      const panel = document.getElementById('panel');
+      const title = document.getElementById('panel-title');
+      const content = document.getElementById('panel-content');
+
+      const info = {
+        yt: {
+          title: "🎬 YouTube Editing",
+          content: "I've worked with viral creators on content that pops — editing videos, perfecting pacing, and designing thumbnails that make people click instantly."
+        },
+        insta: {
+          title: "📱 Instagram Growth & Marketing",
+          content: "I help influencers grow smart — not just followers, but engagement and real income. Reels, strategy, trends — I teach it all."
+        },
+        shop: {
+          title: "🛒 @hash Shop",
+          content: "I run a digital store selling discounted Nitro, OTT subscriptions, gaming bundles and more — trusted by hundreds in Karachi."
+        },
+        comedy: {
+          title: "🎤 Stand-Up Comedy",
+          content: "Taking daily life, Gen Z chaos and turning it into laughs. Sketches, open mics, memes — I’m just getting started."
+        }
+      };
+
+      title.innerText = info[type].title;
+      content.innerText = info[type].content;
+      panel.classList.add("active");
+    }
+
+    function closePanel() {
+      document.getElementById('panel').classList.remove("active");
+    }
+  </script>
+</body>
+</html>
